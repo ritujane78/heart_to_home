@@ -1,9 +1,9 @@
 import { ArrowDown, ArrowUpRight, Gift, HeartHandshake, ShieldCheck, Stethoscope } from 'lucide-react';
 import Step from '../components/Step.jsx';
-import heroImage from '../assets/images/hth8.png';
-import framedFamilyImage from '../assets/images/hth2.png';
-import framedCallImage from '../assets/images/hth3.png';
-import hth9 from '../assets/images/hth9.png';
+import heroImage from '../assets/images/hth8-home.jpg';
+import framedFamilyImage from '../assets/images/hth2-home.jpg';
+import framedCallImage from '../assets/images/hth3-home.jpg';
+import hth9 from '../assets/images/hth9-home.jpg';
 
 const trustItems = [
   'Verified service providers',
@@ -17,9 +17,10 @@ const trustItems = [
 function HomeDashboard({ selectedCount, onBrowse, onGiftNow }) {
   return (
     <div className="home-page">
+      <link rel="preload" as="image" href={heroImage} fetchPriority="high" />
       <section className="home-hero" aria-labelledby="home-title">
         <div className="hero-media">
-          <img src={heroImage} alt="Parents in Nepal video calling with their family" />
+          <img src={heroImage} alt="Parents in Nepal video calling with their family" loading="eager" decoding="async" fetchPriority="high" />
         </div>
         <div className="hero-copy">
           <p className="eyebrow">For Nepali families, wherever you are</p>
@@ -32,10 +33,10 @@ function HomeDashboard({ selectedCount, onBrowse, onGiftNow }) {
           </p>
           <div className="hero-photo-pair" aria-label="Family moments">
             <figure className="hero-photo-frame hero-photo-frame-family">
-              <img src={framedFamilyImage} alt="A daughter caring for her parents at home" />
+              <img src={framedFamilyImage} alt="A daughter caring for her parents at home" loading="eager" decoding="async" />
             </figure>
             <figure className="hero-photo-frame hero-photo-frame-call">
-              <img src={framedCallImage} alt="Parents smiling during a video call" />
+              <img src={framedCallImage} alt="Parents smiling during a video call" loading="eager" decoding="async" />
             </figure>
           </div>
           <div className="hero-actions">
