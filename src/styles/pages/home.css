@@ -235,7 +235,7 @@
     box-shadow: 0 12px 26px rgba(13, 42, 34, .26);
   }
   .hero-photo-frame img { display: block; width: 100%; aspect-ratio: auto; object-fit: contain; }
-  .hero-photo-frame::after { position: absolute; inset: 6px; content: ''; background: linear-gradient(145deg, rgba(31, 141, 95, .28), rgba(12, 73, 51, .58)); pointer-events: none; }
+  .hero-photo-frame::after { position: absolute; inset: 5px; content: ''; background: linear-gradient(145deg, rgba(31, 141, 95, .1), rgba(12, 73, 51, .24)); pointer-events: none; }
   .hero-photo-frame-family { top: 0; transform: rotate(10deg); }
   .hero-photo-frame-call { display: none; }
   .hero-copy { position: relative; max-width: none; padding: .65rem 1.35rem 1.5rem; border-radius: 22px; background: linear-gradient(135deg, #173f37, #1e6555); }
