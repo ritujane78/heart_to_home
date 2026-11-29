@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Gift, HeartHandshake, ShieldCheck, Stethoscope } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, HeartHandshake, ShieldCheck, Stethoscope } from 'lucide-react';
 import Step from '../components/Step.jsx';
 import heroImage from '../assets/images/hth8-home.jpg';
 import framedFamilyImage from '../assets/images/hth2-home.jpg';
@@ -14,7 +14,7 @@ const trustItems = [
   'A trusted healthcare network'
 ];
 
-function HomeDashboard({ selectedCount, onBrowse, onGiftNow }) {
+function HomeDashboard({ onBrowse }) {
   return (
     <div className="home-page">
       <link rel="preload" as="image" href={heroImage} fetchPriority="high" />
@@ -41,10 +41,10 @@ function HomeDashboard({ selectedCount, onBrowse, onGiftNow }) {
           </div>
           <div className="hero-actions">
             <button className="primary-action" type="button" onClick={onBrowse}>
-              <Stethoscope aria-hidden="true" /> Explore services <ArrowUpRight aria-hidden="true" />
-            </button>
-            <button className="secondary-action" type="button" onClick={onGiftNow} disabled={selectedCount === 0}>
-              <Gift aria-hidden="true" /> Gift selected services
+              <Stethoscope aria-hidden="true" />
+              <span className="hero-label-mobile">Explore</span>
+              <span className="hero-label-wide">Explore services</span>
+              <ArrowUpRight aria-hidden="true" />
             </button>
           </div>
           <div className="hero-note"><HeartHandshake aria-hidden="true" /> A little care can mean everything.</div>
