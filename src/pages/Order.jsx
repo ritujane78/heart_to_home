@@ -272,7 +272,7 @@ function MyOrdersPage({ exchangeRates, selectedCurrency }) {
                         {order.services.map((service) => (
                           <div
                             key={service.id}
-                            className="flex items-center justify-between rounded-lg bg-white px-4 py-3"
+                            className="flex items-start justify-between rounded-lg bg-white px-4 py-3"
                           >
                             <div className="flex flex-1 items-start min-w-0">
                               <span className="w-1/2 font-bold text-gray-700">
