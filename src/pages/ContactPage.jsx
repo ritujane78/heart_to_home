@@ -1,8 +1,14 @@
 import { Mail, Phone } from "lucide-react";
+import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { useForm } from "react-hook-form";
 import api from "../services/api";
 import toast from "react-hot-toast";
 import { nameRegex } from "../utils/nameValidation.js";
+
+const socialLinks = {
+  facebook: "https://www.facebook.com/profile.php?id=61591505275371",
+  instagram: "",
+};
 
 function ContactPage() {
   const {
@@ -73,43 +79,79 @@ function ContactPage() {
   return (
     <section className="w-full overflow-x-clip px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-14">
       <div className="mx-auto w-full max-w-8xl">
-        {/* Page heading and contact details */}
-        <header className="mb-8 sm:mb-12">
-          <h4 className="eyebrow py-2 text-3xl font-bold text-[#1f6f5c] sm:text-4xl lg:text-5xl">
-            Contact Us
-          </h4>
+        {/* Introduction */}
+        <div className="mb-6 text-center sm:mb-8">
+          <div className="mx-auto w-fit max-w-full text-left">
+            <h4 className="eyebrow mt-0! mb-2! py-0! text-left text-3xl font-bold text-[#1f6f5c] sm:text-4xl lg:text-5xl">
+              Contact Us
+            </h4>
+            <div className="text-center text-xl font-bold leading-tight text-[#65707b] sm:text-3xl lg:text-4xl">
+              We'd Love to Hear From You
+            </div>
+          </div>
 
-          <div className="mt-3 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
+          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-[#65707b] sm:text-base sm:leading-7">
+            Share your thoughts, questions, or suggestions. Your feedback helps
+            us make Heart to Home better for everyone.
+          </p>
+        </div>
+
+        {/* Contact details */}
+        <div className="mb-8 flex flex-col items-center gap-4">
+          {/* Phone and Email */}
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:gap-x-8">
             <a
-              href="tel:+9779800000000"
-              className="flex min-w-0 items-center gap-2 text-sm text-[#65707b] hover:text-[#1f6f5c] sm:text-base"
+              href="tel:+9779708141235"
+              className="flex items-center gap-2 text-sm text-[#65707b] transition hover:text-[#1f6f5c] sm:text-base"
             >
               <Phone className="h-5 w-5 shrink-0 text-[#1f6f5c]" />
-              <span>+977-980-000-0000</span>
+              <span>+977-9708-141-235</span>
             </a>
 
             <a
               href="mailto:teamhearttohome@gmail.com"
-              className="flex min-w-0 items-center gap-2 text-sm text-[#65707b] hover:text-[#1f6f5c] sm:text-base"
+              className="flex items-center gap-2 text-sm text-[#65707b] transition hover:text-[#1f6f5c] sm:text-base"
             >
               <Mail className="h-5 w-5 shrink-0 text-[#1f6f5c]" />
-              <span className="break-all sm:break-normal">
-                teamhearttohome@gmail.com
-              </span>
+              <span>teamhearttohome@gmail.com</span>
             </a>
           </div>
-        </header>
 
-        {/* Introduction */}
-        <div className="mb-6 text-center sm:mb-8">
-          <div className="text-2xl font-bold leading-tight text-[#65707b] sm:text-3xl lg:text-4xl">
-            We'd Love to Hear From You
+          {/* WhatsApp */}
+          <a
+            href="https://wa.me/9779708141235"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#25D366]/30 bg-[#25D366]/10 px-4 py-2.5 text-sm font-semibold text-[#187a42] transition hover:bg-[#25D366]/20 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 sm:text-base"
+          >
+            <FaWhatsapp aria-hidden="true" className="h-5 w-5 shrink-0" />
+            <span>Chat with us on WhatsApp</span>
+          </a>
+
+          {/* Social media */}
+          <div className="flex items-center gap-2">
+            <a
+              href={socialLinks.facebook || undefined}
+              aria-label="Facebook (link not set)"
+              aria-disabled={!socialLinks.facebook}
+              tabIndex={socialLinks.facebook ? 0 : -1}
+              target="_blank"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-[#103778] transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-700 focus:ring-offset-2 aria-disabled:cursor-not-allowed"
+            >
+              <FaFacebookF aria-hidden="true" className="h-5 w-5" />
+            </a>
+
+            <a
+              href={socialLinks.instagram || undefined}
+              aria-label="Instagram (link not set)"
+              aria-disabled={!socialLinks.instagram}
+              tabIndex={socialLinks.instagram ? 0 : -1}
+              target="_blank"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-[#7A1E48] transition hover:bg-pink-50 focus:outline-none focus:ring-2 focus:ring-pink-700 focus:ring-offset-2 aria-disabled:cursor-not-allowed"
+            >
+              <FaInstagram aria-hidden="true" className="h-5 w-5" />
+            </a>
           </div>
-
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-[#65707b] sm:text-base sm:leading-7">
-            Share your thoughts, questions, or suggestions. Your feedback helps
-            us make Heart to Home better for everyone.
-          </p>
         </div>
 
         {/* Contact form */}
@@ -187,7 +229,7 @@ function ContactPage() {
                 />
 
                 {errors.email && (
-                  <p className="mt-1 text-sm pt-2 text-red-500">
+                  <p className="mt-1 pt-2 text-sm text-red-500">
                     {errors.email.message}
                   </p>
                 )}
@@ -248,7 +290,7 @@ function ContactPage() {
                 </div>
 
                 {errors.mobileNumber && (
-                  <p className="mt-1 text-sm text-red-500 pt-2">
+                  <p className="mt-1 pt-2 text-sm text-red-500">
                     {errors.mobileNumber.message}
                   </p>
                 )}
@@ -284,18 +326,18 @@ function ContactPage() {
               </span>
 
               {errors.message && (
-                <p className="mt-1 text-sm text-red-500 pt-2">
+                <p className="mt-1 pt-2 text-sm text-red-500">
                   {errors.message.message}
                 </p>
               )}
             </div>
 
             {/* Submit */}
-            <div className="pt-1 text-center sm:pt-2">
+            <div className="flex justify-end pt-2">
               <button
                 type="submit"
                 disabled={isSubmitting || !isValid}
-                className="primary-action compact w-full transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                className="primary-action compact !w-auto transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSubmitting ? "Submitting..." : "Send Message"}
               </button>

@@ -1,6 +1,8 @@
 import { ArrowDown, ArrowUpRight, HeartHandshake, ShieldCheck, Stethoscope } from 'lucide-react';
+import { useState } from 'react';
 import Step from '../components/Step.jsx';
 import heroImage from '../assets/images/hth8-home.jpg';
+import heroImageDesktop from '../assets/images/hth8-desktop-1_5mb.jpg';
 import framedFamilyImage from '../assets/images/hth2-home.jpg';
 import framedCallImage from '../assets/images/hth3-home.jpg';
 import hth9 from '../assets/images/hth9-home.jpg';
@@ -15,12 +17,26 @@ const trustItems = [
 ];
 
 function HomeDashboard({ onBrowse }) {
+  const [heroImageLoaded, setHeroImageLoaded] = useState(false);
+
   return (
     <div className="home-page">
       <link rel="preload" as="image" href={heroImage} fetchPriority="high" />
+      <link rel="preload" as="image" href={heroImageDesktop} media="(min-width: 1201px)" fetchPriority="high" />
       <section className="home-hero" aria-labelledby="home-title">
-        <div className="hero-media">
-          <img src={heroImage} alt="Parents in Nepal video calling with their family" loading="eager" decoding="async" fetchPriority="high" />
+        <div className={`hero-media${heroImageLoaded ? ' is-loaded' : ''}`} aria-busy={!heroImageLoaded}>
+          <img className="hero-media-preview" src={heroImage} alt="" aria-hidden="true" decoding="async" />
+          <picture>
+            <source media="(min-width: 1201px)" srcSet={heroImageDesktop} />
+            <img
+              src={heroImage}
+              alt="Parents in Nepal video calling with their family"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              onLoad={() => setHeroImageLoaded(true)}
+            />
+          </picture>
         </div>
         <div className="hero-copy">
           <p className="eyebrow">For Nepali families, wherever you are</p>
