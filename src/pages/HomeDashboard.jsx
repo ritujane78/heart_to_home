@@ -22,12 +22,12 @@ function HomeDashboard({ onBrowse }) {
   return (
     <div className="home-page">
       <link rel="preload" as="image" href={heroImage} fetchPriority="high" />
-      <link rel="preload" as="image" href={heroImageDesktop} media="(min-width: 1201px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={heroImageDesktop} media="(min-width: 701px)" fetchPriority="high" />
       <section className="home-hero" aria-labelledby="home-title">
         <div className={`hero-media${heroImageLoaded ? ' is-loaded' : ''}`} aria-busy={!heroImageLoaded}>
           <img className="hero-media-preview" src={heroImage} alt="" aria-hidden="true" decoding="async" />
           <picture>
-            <source media="(min-width: 1201px)" srcSet={heroImageDesktop} />
+            <source media="(min-width: 701px)" srcSet={heroImageDesktop} />
             <img
               src={heroImage}
               alt="Parents in Nepal video calling with their family"
@@ -41,7 +41,7 @@ function HomeDashboard({ onBrowse }) {
         <div className="hero-copy">
           <p className="eyebrow">For Nepali families, wherever you are</p>
           <div className="hero-title-frame">
-            <h1 id="home-title">Care that feels close, wherever life takes you.</h1>
+            <h1 id="home-title">Care that <span className="hero-title-phrase">feels close,</span> wherever life takes you.</h1>
           </div>
           <p className="hero-intro">
             Send thoughtful healthcare to the people you love in Nepal. Choose trusted services for

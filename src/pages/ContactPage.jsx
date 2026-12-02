@@ -307,7 +307,7 @@ function ContactPage() {
                 id="message"
                 rows={4}
                 placeholder="Share your thoughts..."
-                className={`${textFieldStyle} resize-y`}
+                className={`${textFieldStyle} resize-y md:min-h-[18rem]`}
                 {...register("message", {
                   required: "Message is required",
                   minLength: {

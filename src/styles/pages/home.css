@@ -100,6 +100,10 @@
   .hero-photo-frame-call { order: 2; }
 }
 
+@media (min-width: 1201px) and (max-width: 1400px) {
+  .hero-photo-pair { top: 12%; }
+}
+
 .process-panel { position: relative; isolation: isolate; width: 100%; min-width: 0; scroll-margin-top: 7.5rem; padding: clamp(2rem, 6vw, 4.5rem); overflow: hidden; border: 1px solid #e6e1d4; border-radius: 28px; background: linear-gradient(115deg,rgba(250,248,240,.97),rgba(238,245,235,.92)), url('../../assets/images/hth9-home.jpg') center 46% / cover; box-shadow: 0 22px 70px rgba(29,38,50,.07); }
 @media (max-width: 1120px) {
   .process-panel { scroll-margin-top: 11rem; }
@@ -158,7 +162,7 @@
   .hero-photo-pair {
     position: absolute;
     z-index: 4;
-    top: 22%;
+    top: 10%;
     right: -1rem;
     display: block;
     width: clamp(130px, 18vw, 185px);
@@ -177,17 +181,21 @@
   .hero-photo-frame img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   .hero-photo-frame::after { position: absolute; inset: 9px; content: ''; background: linear-gradient(145deg, rgba(31, 141, 95, .28), rgba(12, 73, 51, .58)); pointer-events: none; }
   .hero-photo-frame-family { top: 0; right: -1rem; transform: rotate(11deg); }
-  .hero-photo-frame-call { z-index: 1; top: clamp(90px, 13vw, 130px); transform: rotate(-8deg); }
+  .hero-photo-frame-call { z-index: 1; top: clamp(90px, 13vw, 130px); right: -.75rem; transform: rotate(-8deg); }
   .hero-photo-frame-call::after { background: linear-gradient(145deg, rgba(31, 141, 95, .2), rgba(12, 73, 51, .5)); }
   .hero-photo-frame-family { order: 1; }
   .hero-photo-frame-call { order: 2; }
   .hero-copy {
-    align-self: center;
-    max-width: 94%;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 500px;
     padding: clamp(1.5rem, 3vw, 2.5rem);
     background: linear-gradient(100deg, rgba(13, 48, 40, .44), rgba(18, 66, 54, .08));
   }
-  .hero-copy h1 { width: 100%; max-width: 900px; }
+  .hero-copy h1 { width: 100%; max-width: 100%; }
+  .hero-title-phrase { white-space: nowrap; }
   .hero-intro { max-width: 760px; }
   .hero-note { width: max-content; max-width: 100%; white-space: nowrap; }
   .hero-copy > .eyebrow {
@@ -227,7 +235,7 @@
     position: absolute;
     z-index: 4;
     right: .85rem;
-    bottom: 0;
+    bottom: .15rem;
     display: block;
     width: min(29vw, 108px);
     height: clamp(140px, 37vw, 160px);
