@@ -39,17 +39,22 @@ function MyOrdersPage({ exchangeRates, selectedCurrency }) {
     scrollToTop();
   }, [page]);
   useEffect(() => {
-    if (loading || orders.length === 0) {
+    if (loading) return;
+
+    const pageParam = searchParams.get("p");
+
+    // Initialize page parameter if missing
+    if (!pageParam) {
+      setSearchParams({ p: "1" }, { replace: true });
       return;
     }
 
-    const pageParam = searchParams.get("p");
     const pageNumber = Number(pageParam);
 
     const isValidPage =
       Number.isInteger(pageNumber) &&
       pageNumber >= 1 &&
-      pageNumber <= totalPages;
+      (orders.length === 0 || pageNumber <= totalPages);
 
     if (!isValidPage) {
       navigate("/not-found", { replace: true });
@@ -57,13 +62,14 @@ function MyOrdersPage({ exchangeRates, selectedCurrency }) {
     }
 
     setPage(pageNumber - 1);
-  }, [loading, orders, totalPages, searchParams]);
-
-  useEffect(() => {
-    if (!searchParams.get("p")) {
-      setSearchParams({ p: "1" }, { replace: true });
-    }
-  }, []);
+  }, [
+    loading,
+    orders.length,
+    totalPages,
+    searchParams,
+    setSearchParams,
+    navigate,
+  ]);
   useEffect(() => {
     const pageFromUrl = Number(searchParams.get("p"));
 
